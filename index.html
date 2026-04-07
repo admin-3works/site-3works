@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<!--
+  ================================================================
+  index.html  —  3Works 
+  ================================================================
+  HTML5 / CSS / Vanilla JS.
+-->
+<html lang="pt-BR">
+<head>
+
+  <!-- ── Character encoding & viewport ── -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ── Primary SEO meta ── -->
+  <title>3Works Strategic Partners — Consultoria de TI Estratégica</title>
+  <meta
+    name="description"
+    content="Consultoria estratégica em arquitetura de dados, engenharia de software e soluções TOTVS Protheus para empresas que buscam escala e vantagem competitiva."
+  />
+  <meta name="author" content="3Works Strategic Partners" />
+
+  <!-- ── Open Graph (social sharing) ── -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:title"       content="3Works — Transforme seus Dados em Vantagem Competitiva" />
+  <meta property="og:description" content="Consultoria estratégica em dados, software e soluções ERP para empresas de alto crescimento." />
+  <meta property="og:locale"      content="pt_BR" />
+
+  <!-- ── Colour theme for browser chrome ── -->
+  <meta name="theme-color" content="#005eb8" />
+
+  <!-- ── Google Fonts: Manrope (headings) + Inter (body) ── -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- ── Stylesheet ── -->
+  <link rel="stylesheet" href="./styles.css" />
+
+</head>
+
+<body>
+
+  <!-- ============================================================
+       SKIP LINK  — First focusable element; jumps to main content.
+       Visually hidden but reveals on :focus for keyboard users.
+       ============================================================ -->
+  <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
+
+
+  <header role="banner">
+    <nav class="nav" aria-label="Navegação principal" role="navigation">
+
+      <!-- Inner flex row: logo | links | CTA | hamburger -->
+      <div class="container">
+        <div class="nav__inner">
+
+          <!-- ── Logo / Wordmark ── -->
+          <a
+            href="#"
+            class="nav__logo"
+            aria-label="3Works Strategic Partners — ir para a página inicial"
+          >
+            <!-- Decorative logo mark (hidden from AT) -->
+            <img src="images/logo-3works-H.jpg" alt="Logo 3Works" height="40px">
+          </a>
+
+          <!-- ── Desktop navigation links ── -->
+          <ul class="nav__links" role="list">
+            <li><a href="#servicos"   class="nav__link">Serviços</a></li>
+            <li><a href="#estrategia" class="nav__link">Estratégia</a></li>
+            <li>
+              <a
+                href="https://linkedin.com"
+                class="nav__link"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visitar perfil no LinkedIn (abre em nova aba)"
+              >LinkedIn</a>
+            </li>
+          </ul>
+
+          <!-- ── CTA button ── -->
+          <a
+            href="#contato"
+            class="btn btn-primary nav__cta"
+            aria-label="Entre em contato com a equipe 3Works"
+          >Contato</a>
+
+          <!-- ── Hamburger (mobile) ──
+               Uses aria-expanded + aria-controls for AT.
+               Three <span> bars morph into an ✕ via CSS.
+          -->
+          <button
+            id="hamburger-btn"
+            class="nav__hamburger"
+            aria-label="Abrir menu de navegação"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            type="button"
+          >
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+          </button>
+
+        </div><!-- /nav__inner -->
+      </div><!-- /container -->
+
+      <!-- ── Mobile dropdown menu ──
+           Hidden by default; .is-open class toggles it via JS.
+      -->
+      <nav
+        id="mobile-menu"
+        class="nav__mobile-menu"
+        aria-label="Menu mobile"
+      >
+        <a href="#servicos"   class="nav__link">Serviços</a>
+        <a href="#estrategia" class="nav__link">Estratégia</a>
+        <a
+          href="https://linkedin.com"
+          class="nav__link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >LinkedIn</a>
+        <a href="#contato" class="btn btn-primary" style="align-self:flex-start;">
+          Contato
+        </a>
+      </nav>
+
+    </nav><!-- /nav.nav -->
+  </header><!-- /header -->
+
+
+  <!-- ============================================================
+       MAIN CONTENT
+       id="main-content" is the skip-link target.
+       tabindex="-1" allows programmatic focus from the skip link.
+       ============================================================ -->
+  <main id="main-content" tabindex="-1">
+
+
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero__grid">
+
+          <!-- ── Left: headline + description + CTAs ── -->
+          <div class="hero__content anim-fade-up">
+
+            <!-- Strategic IT Solutions pill (decorative label) -->
+
+            <!-- Primary page heading — H1 -->
+            <h1 id="hero-heading" class="hero__title">
+              Transforme seus
+              <em class="hero__title-accent">Dados</em>
+              e&nbsp;Sistemas em Vantagem Competitiva.
+            </h1>
+
+            <p class="hero__description">
+              Consultoria estratégica focada em arquitetura de dados e
+              engenharia de software de alta performance para empresas
+              que buscam escala.
+            </p>
+
+            <!-- CTA buttons -->
+            <div class="hero__actions">
+              <a
+                href="#contato"
+                class="btn btn-primary-lg"
+                aria-label="Fale com um especialista 3Works agora"
+              >Fale com um Especialista</a>
+              <a
+                href="#servicos"
+                class="btn btn-ghost"
+                aria-label="Conhecer as soluções 3Works"
+              >
+                Nossas Soluções
+                <!-- Right-arrow icon — decorative -->
+                <svg aria-hidden="true" focusable="false"
+                     width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M12.175 9H0V7H12.175L6.575 1.4L8 0L16 8L8 16L6.575 14.6L12.175 9Z"
+                        fill="currentColor"/>
+                </svg>
+              </a>
+            </div>
+
+          </div><!-- /hero__content -->
+
+          <!-- ── Right: hero image ── -->
+          <div class="hero__img-wrap anim-slide-right">
+            <!--
+              loading="eager" + fetchpriority="high":
+              The hero image is the LCP (Largest Contentful Paint)
+              candidate; eager-loading prevents a waterfall delay.
+            -->
+            <img
+              src="images/hero-photo.jpg"
+              alt="Dashboard de análise de dados em monitor, representando soluções de inteligência de dados da 3Works"
+              class="hero__img"
+              loading="eager"
+              fetchpriority="high"
+              width="900"
+              height="900"
+            />
+          </div>
+
+        </div><!-- /hero__grid -->
+      </div><!-- /container -->
+    </section><!-- /hero -->
+
+    <section
+      class="authority"
+      aria-label="Números que comprovam nossa expertise"
+    >
+      <div class="container">
+        <dl class="authority__grid anim-stagger">
+
+          <div class="stat">
+            <dt class="stat__value">80M+</dt>
+            <dd class="stat__label">Dados Processados</dd>
+          </div>
+
+          <div class="stat">
+            <dt class="stat__value">99.9%</dt>
+            <dd class="stat__label">Uptime Operacional</dd>
+          </div>
+
+          <div class="stat">
+            <dt class="stat__value">15+</dt>
+            <dd class="stat__label">Anos de Expertise</dd>
+          </div>
+
+          <div class="stat">
+            <dt class="stat__value">140+</dt>
+            <dd class="stat__label">Projetos Entregues</dd>
+          </div>
+
+        </dl>
+      </div>
+    </section><!-- /authority bar -->
+
+
+    <div class="pillars" id="servicos" aria-label="Nossas áreas de serviço">
+
+      <article
+        class="pillar pillar--light"
+        aria-labelledby="pillar1-heading"
+      >
+        <div class="container">
+          <div class="pillar__inner pillar__inner--img-left">
+
+            <!-- Image column -->
+            <div class="pillar__img-col anim-slide-left">
+              <div class="pillar__img-wrap">
+                <img
+                  src="images/dados.jpg"
+                  alt="Profissional de dados analisando dashboards analíticos em laptop moderno"
+                  class="pillar__img"
+                  loading="lazy"
+                  width="900"
+                  height="675"
+                />
+              </div>
+            </div>
+
+            <!-- Text column -->
+            <div class="pillar__txt-col anim-fade-up">
+              <span class="pillar__eyebrow">Análise de Dados</span>
+
+              <h2 id="pillar1-heading" class="pillar__heading">
+                Inteligência de Dados &amp; Analytics
+              </h2>
+
+              <p class="pillar__description">
+                Visibilidade em tempo real para decisões estratégicas.
+                Transformamos volumes massivos de informação bruta em
+                conhecimento estratégico.
+              </p>
+
+              <!-- Feature items grid — staggered animation -->
+              <div class="feature-grid anim-stagger" role="list">
+
+                <div class="feature-item" role="listitem">
+                  <p class="feature-item__title">Modelagem</p>
+                  <p class="feature-item__desc">Estruturas otimizadas</p>
+                </div>
+
+                <div class="feature-item" role="listitem">
+                  <p class="feature-item__title">Dashboards</p>
+                  <p class="feature-item__desc">Painéis interativos</p>
+                </div>
+
+                <div class="feature-item" role="listitem">
+                  <p class="feature-item__title">Integração</p>
+                  <p class="feature-item__desc">Fluxo unificado para ERPs</p>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </article><!-- /pillar 1 -->
+
+
+      <article
+        class="pillar pillar--dark"
+        aria-labelledby="pillar2-heading"
+      >
+        <div class="container">
+          <div class="pillar__inner pillar__inner--img-right">
+
+            <!-- Text column -->
+            <div class="pillar__txt-col anim-fade-up">
+              <span class="pillar__eyebrow pillar__eyebrow--light">
+                Engenharia de Software
+              </span>
+
+              <h2 id="pillar2-heading" class="pillar__heading pillar__heading--light">
+                Engenharia de Software Sob&nbsp;Medida
+              </h2>
+
+              <p class="pillar__description pillar__description--light">
+                Soluções escaláveis para os gargalos da sua operação.
+                Desenvolvemos o núcleo tecnológico que sustenta o
+                crescimento do seu negócio.
+              </p>
+
+              <!-- Feature cards with icons -->
+              <div class="feature-card-grid anim-stagger">
+
+                <!-- Web APPs -->
+                <div class="feature-card">
+                  <div class="feature-card__icon-wrap" aria-hidden="true">
+                    <!-- Cloud icon -->
+                    <svg width="20" height="14" viewBox="0 0 22 16"
+                         fill="none" aria-hidden="true" focusable="false">
+                      <path d="M5.5 16C3.98 16 2.69 15.48 1.61 14.43C0.54 13.38 0 12.09 0 10.58C0 9.28 0.39 8.12 1.18 7.1C1.96 6.08 2.98 5.43 4.25 5.15C4.67 3.62 5.5 2.38 6.75 1.43C8 0.48 9.42 0 11 0C12.95 0 14.6 0.68 15.96 2.04C17.32 3.4 18 5.05 18 7C19.15 7.13 20.1 7.63 20.86 8.49C21.62 9.35 22 10.35 22 11.5C22 12.75 21.56 13.81 20.69 14.69C19.81 15.56 18.75 16 17.5 16H5.5Z"
+                            fill="white"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="feature-card__title">Web APPs</h3>
+                    <p class="feature-card__desc">
+                      Sistemas robustos e conectividade total.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Automation -->
+                <div class="feature-card">
+                  <div class="feature-card__icon-wrap" aria-hidden="true">
+                    <!-- Gear icon -->
+                    <svg width="18" height="18" viewBox="0 0 21.175 20"
+                         fill="none" aria-hidden="true" focusable="false">
+                      <path d="M16.675 7L15.575 4.6L13.175 3.5L15.575 2.4L16.675 0L17.775 2.4L20.175 3.5L17.775 4.6L16.675 7ZM18.675 14L17.875 12.3L16.175 11.5L17.875 10.7L18.675 9L19.475 10.7L21.175 11.5L19.475 12.3L18.675 14ZM5.675 20L5.375 17.65C5.26 17.6 5.13 17.53 5 17.45C4.87 17.37 4.76 17.28 4.675 17.2L2.475 18.15L0 13.8L1.875 12.4C1.875 12.27 1.875 12.13 1.875 12C1.875 11.87 1.875 11.73 1.875 11.6L0 10.2L2.475 5.85L4.675 6.8C4.76 6.72 4.87 6.63 5 6.55C5.13 6.47 5.26 6.4 5.375 6.35L5.675 4H10.675L10.975 6.35C11.09 6.4 11.22 6.47 11.35 6.55C11.48 6.63 11.59 6.72 11.675 6.8L13.875 5.85L16.35 10.2L14.475 11.6C14.475 11.73 14.475 11.87 14.475 12C14.475 12.13 14.475 12.27 14.475 12.4L16.35 13.8L13.875 18.15L11.675 17.2C11.59 17.28 11.48 17.37 11.35 17.45C11.22 17.53 11.09 17.6 10.975 17.65L10.675 20H5.675Z"
+                            fill="white"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="feature-card__title">Automação</h3>
+                    <p class="feature-card__desc">
+                      Eficiência operacional sem intervenção manual.
+                    </p>
+                  </div>
+                </div>
+
+              </div><!-- /feature-card-grid -->
+            </div><!-- /txt-col -->
+
+            <!-- Image column (glowing border effect) -->
+            <div class="pillar__img-col anim-slide-right">
+              <div class="pillar__img-wrap pillar__img-wrap--square pillar__img-wrap--glow">
+                <img
+                  src="images/dev-software.png"
+                  alt="Arquiteto de software examinando esquema de sistema ERP em whiteboard"
+                  class="pillar__img"
+                  loading="lazy"
+                  width="900"
+                  height="900"
+                />
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </article><!-- /pillar 2 -->
+
+
+      <article
+        class="pillar pillar--light"
+        id="estrategia"
+        aria-labelledby="pillar3-heading"
+      >
+        <div class="container">
+          <div class="pillar__inner pillar__inner--img-left">
+
+            <!-- Image column -->
+            <div class="pillar__img-col anim-slide-left">
+              <div class="pillar__img-wrap">
+                <img
+                  src="images/totvs.jpg"
+                  alt="Reunião executiva para planejamento de implementação do sistema ERP TOTVS Protheus"
+                  class="pillar__img"
+                  loading="lazy"
+                  width="900"
+                  height="675"
+                />
+              </div>
+            </div>
+
+            <!-- Text column -->
+            <div class="pillar__txt-col anim-fade-up">
+              <span class="pillar__eyebrow">Soluções Empresariais</span>
+
+              <h2 id="pillar3-heading" class="pillar__heading">
+                Sustentação e Evolução TOTVS&nbsp;Protheus®
+              </h2>
+
+              <p class="pillar__description">
+                Maximize o ROI e a estabilidade do seu ERP. Nossa equipe
+                técnica domina o ecossistema Protheus para entregar
+                performance e segurança.
+              </p>
+
+              <!-- Tag badges — staggered animation -->
+              <div class="tag-group anim-stagger" role="list" aria-label="Capacidades TOTVS">
+                <span class="tag tag--blue" role="listitem">Customização</span>
+                <span class="tag tag--blue" role="listitem">Otimização</span>
+                <span class="tag tag--blue" role="listitem">Suporte Especializado</span>
+                <span class="tag tag--blue" role="listitem">Migração Cloud</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </article><!-- /pillar 3 -->
+
+
+      <article
+        class="pillar pillar--teal"
+        aria-labelledby="pillar4-heading"
+      >
+        <div class="container">
+          <div class="pillar__inner pillar__inner--img-right">
+
+            <!-- Text column -->
+            <div class="pillar__txt-col anim-fade-up">
+              <span class="pillar__eyebrow">Inovação e Estratégia Digital</span>
+
+              <h2 id="pillar4-heading" class="pillar__heading">
+                Planejamento Estratégico Digital
+              </h2>
+
+              <p class="pillar__description">
+                Não apenas desenhamos telas, construímos estratégias
+                digitais que economizam capital, aceleram o lançamento
+                e retêm clientes.
+              </p>
+
+              <!-- Dark tags -->
+              <div class="tag-group anim-stagger" role="list" aria-label="Capacidades de estratégia digital">
+                <span class="tag tag--dark" role="listitem">Validação de IA</span>
+                <span class="tag tag--dark" role="listitem">Prototipação Rápida</span>
+                <span class="tag tag--dark" role="listitem">Planejamento de Produto</span>
+              </div>
+            </div>
+
+            <!-- Image column -->
+            <div class="pillar__img-col anim-slide-right">
+              <div class="pillar__img-wrap pillar__img-wrap--square">
+                <img
+                  src="images/planejamento-2.jpg"
+                  alt="Equipe de inovação digital colaborando em quadro de estratégia de produto"
+                  class="pillar__img"
+                  loading="lazy"
+                  width="900"
+                  height="900"
+                />
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </article><!-- /pillar 4 -->
+
+
+    </div><!-- /pillars -->
+
+
+    <section
+      class="technical-edge"
+      aria-labelledby="edge-heading"
+    >
+      <div class="container">
+
+        <!-- Section header -->
+        <header class="section-header anim-fade-up">
+          <h2 id="edge-heading" class="section-title">
+            Nosso Diferencial Técnico
+          </h2>
+          <p class="section-subtitle">
+            A metodologia que separa grandes projetos de soluções
+            temporárias. Construímos para durar.
+          </p>
+        </header>
+
+        <!-- Three cards — staggered entry -->
+        <div
+          class="edge-grid anim-stagger"
+          role="list"
+          aria-label="Diferenciais técnicos da 3Works"
+        >
+
+          <!-- Card 1: Agile Methodology -->
+          <article class="edge-card" role="listitem">
+            <!-- Speedometer / gauge icon -->
+            <svg class="edge-card__icon" viewBox="0 0 30 24"
+                 fill="none" aria-hidden="true" focusable="false">
+              <path d="M12.675 17.25C13.275 17.85 14.05 18.14 15 18.13C15.95 18.12 16.65 17.78 17.1 17.1L25.5 4.5L12.9 12.9C12.23 13.35 11.87 14.04 11.83 14.96C11.79 15.89 12.08 16.65 12.675 17.25ZM15 0C16.48 0 17.89 0.21 19.26 0.62C20.62 1.03 21.9 1.65 23.1 2.48L20.25 4.28C19.43 3.85 18.57 3.53 17.68 3.32C16.79 3.11 15.9 3 15 3C11.68 3 8.84 4.17 6.51 6.51C4.17 8.84 3 11.68 3 15C3 16.05 3.14 17.09 3.43 18.11C3.72 19.14 4.13 20.1 4.65 21H25.35C25.93 20.05 26.34 19.06 26.61 18.04C26.87 17.01 27 15.95 27 14.85C27 13.95 26.89 13.08 26.68 12.23C26.47 11.38 26.15 10.55 25.73 9.75L27.53 6.9C28.28 8.08 28.87 9.33 29.31 10.65C29.74 11.98 29.98 13.35 30 14.78C30.03 16.2 29.86 17.56 29.51 18.86C29.16 20.16 28.65 21.4 27.98 22.58C27.7 23.03 27.33 23.38 26.85 23.63C26.38 23.88 25.88 24 25.35 24H4.65C4.13 24 3.63 23.88 3.15 23.63C2.68 23.38 2.3 23.03 2.03 22.58C1.38 21.45 0.88 20.26 0.53 18.99C0.18 17.73 0 16.4 0 15C0 12.93 0.39 10.98 1.18 9.17C1.97 7.36 3.04 5.77 4.41 4.41C5.77 3.04 7.36 1.97 9.19 1.18C11.01 0.39 12.95 0 15 0Z"
+                    fill="currentColor"/>
+            </svg>
+
+            <h3 class="edge-card__title">Metodologia Ágil</h3>
+            <p class="edge-card__desc">
+              Entregas incrementais que garantem valor desde a primeira
+              sprint, com transparência total no processo.
+            </p>
+          </article>
+
+          <!-- Card 2: Security -->
+          <article class="edge-card" role="listitem">
+            <!-- Shield icon -->
+            <svg class="edge-card__icon" viewBox="0 0 24 30"
+                 fill="none" aria-hidden="true" focusable="false">
+              <path d="M12 30C8.525 29.13 5.66 27.13 3.39 24.02C1.13 20.91 0 17.45 0 13.65V4.5L12 0L24 4.5V13.65C24 17.45 22.87 20.91 20.61 24.02C18.34 27.13 15.48 29.13 12 30ZM12 26.85C14.43 26.1 16.45 24.62 18.08 22.41C19.7 20.19 20.65 17.73 20.93 15H12V3.19L3 6.56V13.65L3.08 15H12V26.85Z"
+                    fill="currentColor"/>
+            </svg>
+
+            <h3 class="edge-card__title">Segurança</h3>
+            <p class="edge-card__desc">
+              Privacidade e integridade de dados não são opcionais.
+              Implementamos segurança em cada linha de código.
+            </p>
+          </article>
+
+          <!-- Card 3: Scalability -->
+          <article class="edge-card" role="listitem">
+            <!-- Trending-up / chart icon -->
+            <svg class="edge-card__icon" viewBox="0 0 30 18"
+                 fill="none" aria-hidden="true" focusable="false">
+              <path d="M2.1 18L0 15.9L11.1 4.73L17.1 10.73L24.9 3H21V0H30V9H27V5.1L17.1 15L11.1 9L2.1 18Z"
+                    fill="currentColor"/>
+            </svg>
+
+            <h3 class="edge-card__title">Escalabilidade</h3>
+            <p class="edge-card__desc">
+              Arquiteturas elásticas projetadas para suportar picos de
+              demanda sem perda de performance ou custos exorbitantes.
+            </p>
+          </article>
+
+        </div><!-- /edge-grid -->
+      </div>
+    </section><!-- /technical-edge -->
+
+
+    <!-- ----------------------------------------------------------
+         CTA SECTION — Call-to-action banner
+         ---------------------------------------------------------- -->
+    <section
+      class="cta-section"
+      id="contato"
+      aria-labelledby="cta-heading"
+    >
+      <div class="container">
+        <div class="cta-card anim-fade-up">
+
+          <!-- Left: headline + description -->
+          <div class="cta-card__content">
+            <h2 id="cta-heading" class="cta-card__title">
+              Pronto para elevar o nível tecnológico da sua operação?
+            </h2>
+            <p class="cta-card__subtitle">
+              Agende uma consultoria diagnóstica gratuita com nossos
+              arquitetos de sistemas.
+            </p>
+          </div>
+
+          <!-- Right: CTA button -->
+          <div class="cta-card__action">
+            <a
+              href="mailto:contato@3works.com.br"
+              class="btn btn-white"
+              aria-label="Agendar diagnóstico gratuito com a equipe 3Works"
+            >Agendar Diagnóstico</a>
+          </div>
+
+        </div>
+      </div>
+    </section><!-- /cta-section -->
+
+
+  </main><!-- /main#main-content -->
+
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer__inner container">
+
+      <!-- Footer link grid -->
+      <div class="footer__grid">
+
+        <!-- ── Brand column ── -->
+        <div class="footer__brand-col">
+          <div class="footer__brand-logo">
+            <!-- Logo mark icon -->
+            <img src="images/logo-3works-white.png" alt="Logo 3Works" height="40px">
+          </div>
+          <p class="footer__tagline">
+            Transformando a complexidade tecnológica<br>
+            em vantagem competitiva.
+          </p>
+        </div>
+
+        <!-- ── Quick Links column ── -->
+        <nav aria-label="Links rápidos do rodapé">
+          <h3 class="footer__col-title">Links Rápidos</h3>
+          <ul class="footer__links" role="list">
+            <li>
+              <a
+                href="https://linkedin.com"
+                class="footer__link"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visitar LinkedIn da 3Works (abre em nova aba)"
+              >LinkedIn</a>
+            </li>
+            <li>
+              <a href="#contato" class="footer__link">Contato</a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- ── Expertise column ── -->
+        <nav aria-label="Expertise da 3Works">
+          <h3 class="footer__col-title">Expertise</h3>
+          <ul class="footer__links" role="list">
+            <li><a href="#servicos"   class="footer__link">Inteligência de Dados</a></li>
+            <li><a href="#servicos"   class="footer__link">Sistema ERP TOTVS</a></li>
+            <li><a href="#servicos"   class="footer__link">Engenharia de Software</a></li>
+            <li><a href="#estrategia" class="footer__link">Estratégia Digital e Inovação</a></li>
+          </ul>
+        </nav>
+
+      </div><!-- /footer__grid -->
+
+      <!-- Copyright bar -->
+      <p class="footer__copyright">
+        <!-- Year is updated dynamically by script.js if desired;
+             hard-coded here as a safe default. -->
+        &copy; 2026 3Works Strategic Partners. All rights reserved.
+      </p>
+
+    </div><!-- /footer__inner -->
+  </footer><!-- /footer -->
+
+
+  <script src="./script.js" defer></script>
+
+</body>
+</html>
